@@ -308,6 +308,46 @@ td .sub{display:block;font-size:12.5px;color:var(--ink-3)}
 @media (max-width:760px){.tl{grid-template-columns:1fr;gap:16px}.tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl div{padding:0 0 0 30px}.tl div::before{top:2px}}
 
 .crit td:first-child{font-weight:700;width:34%}
+/* ---------- refinos para celular ---------- */
+.tgate{position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;padding:0 16px;background:none;border:0;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.tgate b{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(7,11,9,.82);color:#fff;font:600 13.5px/1.2 var(--f-b);box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)}
+.tgate b svg{width:18px;height:18px;flex:none}
+.tdone{position:absolute;z-index:6;bottom:12px;left:50%;transform:translateX(-50%);display:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(7,11,9,.85);color:#fff;font:600 13px/1 var(--f-b)}
+#vgl .tgate{align-items:flex-end;justify-content:flex-start;padding:0 12px 78px}
+@media (pointer:coarse){
+  .gated .tgate{display:flex}
+  .live .tdone{display:block}
+  .sv-view{touch-action:pan-y}
+}
+@media (max-width:760px){
+  .bar nav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 84%,transparent);padding:0 24px 0 8px}
+}
+@media (max-width:640px){
+  .planDoc{position:relative}
+  .planDoc svg{min-width:680px}
+  .plan-swipe{display:block!important}
+  .memo{font-size:11.5px}
+  .memo td{padding:7px 8px}
+  .memo td:last-child{white-space:nowrap}
+  .tbl-wrap:not(.memo){border:0;background:none;overflow:visible;border-radius:0}
+  .tbl-wrap:not(.memo) table{min-width:0;display:block;font-size:14px}
+  .tbl-wrap:not(.memo) thead{display:none}
+  .tbl-wrap:not(.memo) tbody,.tbl-wrap:not(.memo) tfoot{display:grid;gap:10px}
+  .tbl-wrap:not(.memo) tfoot{margin-top:10px}
+  .tbl-wrap:not(.memo) tr{display:block;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);padding:12px 14px}
+  .tbl-wrap:not(.memo) tfoot tr{background:var(--tint)}
+  .tbl-wrap:not(.memo) td{display:block;padding:0;border:0;line-height:1.5}
+  .tbl-wrap:not(.memo) td:first-child{font-weight:700;font-size:15px}
+  .tbl-wrap:not(.memo) td+td{margin-top:8px}
+  .tbl-wrap:not(.memo) td[data-label]::before{content:attr(data-label);display:block;font:600 10.5px/1.4 var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .t-num tr{display:grid!important;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+  .t-num td:nth-child(2){margin-top:0!important;font-weight:700;font-size:15px}
+  .t-num td:nth-child(n+3){grid-column:1/-1}
+  .t-check td+td{display:flex!important;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--rule)!important;padding-top:8px!important}
+  .t-check td[data-label]::before{display:inline!important;margin:0!important}
+  .t-check td.yes{color:var(--green);font-size:20px;line-height:1}
+  .t-check td.no{color:var(--ink-3)}
+}
 /* ---------- passeio (estilo street view) ---------- */
 .sv{margin-top:16px}
 .sv-view{position:relative;height:clamp(300px,52vw,620px);border-radius:14px;overflow:hidden;background:var(--stage);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:3px}
@@ -338,6 +378,9 @@ td .sub{display:block;font-size:12.5px;color:var(--ink-3)}
 .sv-map text{fill:#8A9E95;font:600 17px var(--f-m)}
 .sv-ctl{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px}
 .sv-ctl button{width:38px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:var(--s-glass);color:var(--s-ink);font-size:19px;line-height:1}
+.sv-edge{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:4}.sv-edge.l{left:8px;align-items:flex-start}.sv-edge.r{right:8px;align-items:flex-end}
+.sv-edge button{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(7,11,9,.8);color:#fff;font:600 12.5px/1.1 var(--f-b);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.sv-edge button b{font-size:15px;line-height:1}
 .sv-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(7,11,9,.72);color:#fff;font-size:12.5px;white-space:nowrap;transition:opacity .5s;pointer-events:none}
 .sv-hint.off{opacity:0}
 .sv-tag{position:absolute;left:14px;bottom:14px;font:500 11px var(--f-m);color:rgba(255,255,255,.82);background:rgba(7,11,9,.55);padding:3px 8px;border-radius:5px;pointer-events:none}
@@ -346,7 +389,7 @@ td .sub{display:block;font-size:12.5px;color:var(--ink-3)}
 .sv-stops button[aria-selected="true"]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
 .sv-stops img{width:64px;height:40px;object-fit:cover;border-radius:6px;flex:none}
 .sv-stops span{font-size:13px;font-weight:600;line-height:1.3}
-@media (max-width:640px){#svIn,#svOut{display:none}.hs i{width:44px;height:44px}.hs span{font-size:11.5px}.sv-hint{font-size:11.5px;bottom:62px}.sv-top{max-width:60%}.sv-top span{display:none}}
+@media (max-width:640px){.sv-view{height:min(60vh,480px)}.sv-map{width:54px}#svIn,#svOut{display:none}.hs i{width:44px;height:44px}.hs span{font-size:11.5px}.sv-hint{font-size:11.5px;bottom:62px}.sv-top{max-width:60%}.sv-top span{display:none}}
 @media print{.sv{display:none!important}}
 @media screen{.sv~.rnd{display:none}}
 .rnd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.rnd figure{margin:0;break-inside:avoid}.rnd-big{grid-column:1/-1}.rnd img{display:block;width:100%;height:auto;border-radius:10px}.rnd figcaption{font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.45}.rnd figcaption span{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:11px;border:1px solid currentColor;opacity:.8}.rnd-note{font-size:13.5px;opacity:.8;margin:0}
@@ -559,6 +602,7 @@ td .sub{display:block;font-size:12.5px;color:var(--ink-3)}
             <button type="button" id="svOut" aria-label="Afastar">−</button>
             <button type="button" id="svFs" aria-label="Tela cheia">⤢</button>
           </div>
+          <div class="sv-edge l" id="svEdgeL"></div><div class="sv-edge r" id="svEdgeR"></div>
           <div class="sv-hint" id="svHint">Arraste para olhar em volta · clique nas setas para andar</div>
           <span class="sv-tag">Imagem ilustrativa</span>
         </div>
@@ -3911,7 +3955,16 @@ window.P247 = {
   const sc = () => s0 * z;
   function clamp() { const s = sc(); ox = Math.min(0, Math.max(W - IW * s, ox)); oy = Math.min(0, Math.max(H - IH * s, oy)); }
   function apply(layer, s, x, y) { layer.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; layer.querySelectorAll('.hs').forEach((h) => h.style.setProperty('--k', (1 / s).toFixed(4))); }
-  function draw() { clamp(); apply(L[front], sc(), ox, oy); map(); }
+  const EL = document.getElementById('svEdgeL'), ER = document.getElementById('svEdgeR'); let edgeKey = '';
+  function edges() {
+    if (!cur) return; const s = sc(), l = [], r = [];
+    cur.hs.forEach((h) => { const x = ox + h.u * IW * s; if (x < 28) l.push(h); else if (x > W - 28) r.push(h); });
+    const k = cur.id + '|' + l.map((h) => h.to).join() + '|' + r.map((h) => h.to).join(); if (k === edgeKey) return; edgeKey = k;
+    const b = (h, side) => '<button type="button" data-to="' + h.to + '">' + (side === 'l' ? '<b>‹</b>' : '') + h.label + (side === 'r' ? '<b>›</b>' : '') + '</button>';
+    EL.innerHTML = l.map((h) => b(h, 'l')).join(''); ER.innerHTML = r.map((h) => b(h, 'r')).join('');
+  }
+  [EL, ER].forEach((E) => E.addEventListener('click', (e) => { const x = e.target.closest('button'); if (x) { hideHint(); go(x.dataset.to); } }));
+  function draw() { clamp(); apply(L[front], sc(), ox, oy); map(); edges(); }
   function center(u, v) { const s = sc(); ox = W / 2 - u * IW * s; oy = H / 2 - v * IH * s; }
 
   function fill(layer, st) {
@@ -3939,7 +3992,7 @@ window.P247 = {
     fr.style.transition = 'transform .75s cubic-bezier(.45,0,.2,1), opacity .5s ease .25s';
     back.style.transition = 'transform .85s cubic-bezier(.2,0,.15,1) .2s, opacity .5s ease .2s';
     apply(fr, s * k, W / 2 - fu * IW * s * k, H / 2 - fv * IH * s * k); fr.style.opacity = 0;
-    cur = st; front = 1 - front; center(0.5, 0.52); clamp(); apply(back, sc(), ox, oy); back.style.opacity = 1; label(st); map();
+    cur = st; front = 1 - front; center(0.5, 0.52); clamp(); apply(back, sc(), ox, oy); back.style.opacity = 1; label(st); map(); edges();
     setTimeout(() => { L.forEach((l) => { l.style.transition = ''; }); busy = false; }, 1080);
   }
 
@@ -3970,7 +4023,7 @@ window.P247 = {
   const pts = new Map(); let last = null, pinch = null, moved = 0, vx = 0, vy = 0, raf = 0;
   const hint = document.getElementById('svHint'); function hideHint() { hint.classList.add('off'); }
   view.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.hs,.sv-ctl,.sv-map')) return;
+    if (e.target.closest('.hs,.sv-ctl,.sv-map,.sv-edge')) return;
     view.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; vx = vy = 0; cancelAnimationFrame(raf); view.classList.add('drag');
     if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch = { d: Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, z }; }
     last = [e.clientX, e.clientY, performance.now()];
@@ -4012,6 +4065,51 @@ window.P247 = {
   });
   new ResizeObserver(() => { if (!cur || busy) return; const s = sc(), cu = (W / 2 - ox) / s, cv = (H / 2 - oy) / s; size(); ox = W / 2 - cu * sc(); oy = H / 2 - cv * sc(); draw(); }).observe(view);
   size(); go('corredor'); setTimeout(hideHint, 4000);
+})();
+
+</script>
+<script>
+/* Refinos para celular: 3D só gira depois de um toque (a página rola normalmente), tabelas viram cartões, menu acompanha a seção. */
+(function () {
+  const coarse = matchMedia('(pointer:coarse)').matches;
+  const hand = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5m0-1a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.5 1.5 0 0 1 2.5-1.7L8 14"/></svg>';
+  function gate(box, text) {
+    if (!box || !coarse) return;
+    const host = box;
+    const g = document.createElement('button'); g.type = 'button'; g.className = 'tgate'; g.setAttribute('aria-label', text);
+    g.innerHTML = '<b>' + hand + text + '</b>';
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'tdone'; d.textContent = 'Concluir e rolar a página';
+    box.appendChild(g); box.appendChild(d);
+    const on = () => { host.classList.remove('gated'); host.classList.add('live'); };
+    const off = () => { host.classList.add('gated'); host.classList.remove('live'); };
+    g.addEventListener('click', on); d.addEventListener('click', off); off();
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.intersectionRatio < 0.35) off(); }), { threshold: [0, 0.35] }).observe(box);
+  }
+  gate(document.getElementById('gl'), 'Toque para girar a loja em 3D');
+  gate(document.getElementById('vgl'), 'Toque para girar');
+
+  // Tabelas: rótulo de cada coluna em cada célula (no celular viram cartões)
+  function label() {
+    document.querySelectorAll('.tbl-wrap:not(.memo) table').forEach((t) => {
+      const hs = [...t.querySelectorAll('thead th')].map((h) => h.textContent.trim()); if (!hs.length) return;
+      const num = /^n/i.test(hs[0]) && hs[0].length <= 3; t.classList.toggle('t-num', num);
+      const chk = [...t.querySelectorAll('tbody td')].some((td) => /^[●—]$/.test(td.textContent.trim())); t.classList.toggle('t-check', chk);
+      t.querySelectorAll('tbody tr, tfoot tr').forEach((tr) => [...tr.children].forEach((td, i) => {
+        if (i === 0 || (num && i === 1) || td.colSpan > 1 || !hs[i]) td.removeAttribute('data-label'); else td.setAttribute('data-label', hs[i]);
+        const v = td.textContent.trim(); td.classList.toggle('yes', v === '●'); td.classList.toggle('no', v === '—');
+      }));
+    });
+  }
+  label(); addEventListener('load', label); setTimeout(label, 800);
+  document.querySelectorAll('.tbl-wrap tbody').forEach((b) => new MutationObserver(() => { clearTimeout(label.t); label.t = setTimeout(label, 50); }).observe(b, { childList: true }));
+
+  // Planta do documento: aviso de arrastar no celular
+  const pd = document.getElementById('planDoc');
+  if (pd) { const h = document.createElement('p'); h.className = 'plan-swipe rnd-note'; h.style.cssText = 'display:none;margin:8px 2px 0;font-size:12.5px'; h.textContent = '← Arraste a planta para o lado para ver a loja inteira →'; pd.after(h); }
+
+  // Menu do topo: mantém o item da seção atual visível
+  const nav = document.querySelector('.bar nav');
+  if (nav) new MutationObserver(() => { const a = nav.querySelector('a.on'); if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 
 </script>
